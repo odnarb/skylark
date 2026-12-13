@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Skylark",
+    "slug": "skylark-weather",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#FFFEFB",
+    "android": {
+      "versionCode": 3,
+      "allowBackup": false,
+      "package": "app.skylark.weather",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/launcher.png",
+        "backgroundColor": "#A5E8F4"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font",
+      "expo-location"
+    ],
+    "web": {
+      "favicon": "./assets/logo.png"
+    }
+  }
+}
