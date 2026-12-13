@@ -4,6 +4,8 @@
 
 An ad-free weather app for Android. Follow a storm on radar, check the next ten days and see how closely yesterday’s forecast matched nearby observations.
 
+[Apache 2.0 for original source code](#license) · Original artwork and branding reserved.
+
 Skylark uses React Native, TypeScript and Expo SDK 55. It saves places and recent reports locally with SQLite. There’s no account, advertising SDK, background GPS polling or separate Skylark server.
 
 [Try the web preview](#try-the-web-preview) · [Build for Android](#build-for-android) · [Weather sources](#weather-sources-and-limitations) · [Roadmap](TODO.md)
@@ -100,3 +102,11 @@ Forecasts and previous runs use [Open-Meteo data under CC BY 4.0](https://creati
 ## Report a problem
 
 [Open an issue](https://github.com/odnarb/skylark/issues/new) with the screen, platform, local time and expected result. For a radar problem, include the scan time and whether you selected Local or Regional. Use a nearby city or public landmark in place of your home address or exact coordinates.
+
+## License
+
+Skylark’s original source code, including the app, native alerts module, tests and build tools, is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`).
+
+**Creative assets.** All rights reserved in the project’s original artwork, day and night scenes, bird mark, icons, logos and branding. These materials are outside the Apache license, including when embedded in source files. If you redistribute a fork, replace them with your own assets or obtain separate permission unless another right or license already permits your use.
+
+**Third-party materials.** Third-party code, fonts, data and other assets retain their respective licenses and attribution requirements. See the [third-party notices](src/notices.json) and [weather data sources and terms](#weather-sources-and-limitations).
