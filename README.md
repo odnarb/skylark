@@ -1,12 +1,44 @@
+<img src="assets/logo.png" alt="Skylark bird mark" width="88">
+
 # Skylark
 
-Ad-free Android weather for saved locations. React Native and TypeScript, Expo SDK 55, local SQLite. No account, advertising SDK, background location polling, or separate application server.
+An ad-free weather app for Android. Follow a storm on radar, check the next ten days and see how closely yesterday’s forecast matched nearby observations.
 
-See the [project TODOs](TODO.md) for planned changes.
+Skylark uses React Native, TypeScript and Expo SDK 55. It saves places and recent reports locally with SQLite. There’s no account, advertising SDK, background GPS polling or separate Skylark server.
 
-## Try it
+[Try the web preview](#try-the-web-preview) · [Build for Android](#build-for-android) · [Weather sources](#weather-sources-and-limitations) · [Roadmap](TODO.md)
 
-Chicago is the sample city on first launch. Choose a place in Settings or remove the sample. No APK or saved weather history is included.
+## Try the web preview
+
+Use Node.js 24 and npm. The browser preview shares the app’s screens and data services and uses browser storage. It requires no Android SDK.
+
+```bash
+git clone https://github.com/odnarb/skylark.git
+cd skylark
+npm ci
+npm run web
+```
+
+Open the local address printed by Expo. Chicago is the sample city. Try these three views before adding a location of your own.
+
+| View | Try it |
+| --- | --- |
+| **Today** | Open a day to check when rain is likely and how much daylight remains. |
+| **Radar** | Play the last hour of scans, then pan to a second location and inspect the wind there. |
+| **History** | Pick a date and compare the forecast high and low with station readings. A positive difference means it was warmer than predicted. |
+
+History uses archived model predictions and station samples. Days with too few observations are left out. The [source notes](#weather-sources-and-limitations) explain the comparison.
+
+For a static local preview, run `npm run export:web`, then `python -m http.server 8185 --bind 127.0.0.1 --directory dist`. Open [localhost:8185](http://127.0.0.1:8185).
+
+## Location and alerts
+
+You can search manually or request a one-time location fix. Forecast and map providers receive coordinates or the map area needed to answer a request. Optional Android alerts check your saved points without following your movements.
+
+**Weather alerts can arrive late or be missed.** Keep [Wireless Emergency Alerts](https://www.weather.gov/wrn/wea) enabled. The in-app test checks local notification delivery only.
+
+<details>
+<summary>Screen controls, radar modes and background notifications</summary>
 
 - **Today** shows the selected place. Tap the name to switch places. Swipe through hours, open the full day, or tap a daily row for precipitation and sun and moon times. Scroll below the ten days to see current wind, humidity, precipitation chance, dew point, visibility, pressure and the lunar phase. Pull down to refresh.
 - **Radar** overlays NOAA scans on USGS Topo. Drag or pinch, play the sequence, scrub its timeline or tap the scan time to refresh. After panning, a pin marks where the readings are sampled. **Recenter** returns to the blue dot at the current zoom. Tap air quality, wind or pollen for details. These readings use their own timestamps, independent of radar playback.
@@ -16,26 +48,25 @@ Chicago is the sample city on first launch. Choose a place in Settings or remove
 - **Settings** supports light, dark and system themes and Fahrenheit or Celsius. Choose Add for U.S. names, ZIPs, landmarks, decimal latitude and longitude, or a one-time GPS fix. A house marks the place to open on startup. The minus button asks before removing a place, including the last one.
 - **Significant weather alerts** are optional in Android Settings inside Skylark. Enable them, allow notifications, then tap **Send test notification** to check the Android notification channel. A test confirms local delivery only. Tap a real notification to open the NWS point forecast.
 
-### Background notifications
+### How alerts work
 
-When enabled, Android schedules a network-connected check for each saved point on a 15-minute interval. The app checks [NWS active alerts](https://www.weather.gov/documentation/services-web-alerts), staggers requests and posts watches, warnings and severe or extreme events. It skips expired, test and duplicate bulletins. Removing a place cancels its checks. Disabling alerts removes the background copy of the saved coordinates.
+When you enable alerts, Android schedules a network-connected check for each saved point on a 15-minute interval. The app checks [NWS active alerts](https://www.weather.gov/documentation/services-web-alerts), staggers requests and posts watches, warnings and severe or extreme events. It skips expired, test and duplicate bulletins. Removing a place cancels its checks. Disabling alerts removes the background copy of the saved coordinates.
 
 These are local notifications. No Firebase project or always-on Skylark server is configured. [Android may delay scheduled work](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work), especially with battery restrictions or no network. Brief warnings may be missed. Keep [Wireless Emergency Alerts](https://www.weather.gov/wrn/wea) on.
 
 The bird mark and valley artwork are original illustrations. The two skies follow the chosen theme. The written conditions and hourly icons describe the actual weather.
 
-## Local development
+</details>
 
-Use Node 24 with npm, JDK 17 and an Android SDK with API 36, build tools 36, CMake and the NDK. Run from this directory.
+## Build for Android
 
-```powershell
-npm ci
+This repository contains source code. It includes neither a prebuilt APK nor personal weather history. After installing dependencies as above, use JDK 17 and an Android SDK with API 36, build tools 36, CMake and the NDK.
+
+```sh
 npm run typecheck
 npm test
 npm run android
 ```
-
-For a local browser preview, run `npm run web`. This shares the screens and data services but uses browser storage. A static preview is available with `npm run export:web` and `python -m http.server 8185 --bind 127.0.0.1 --directory dist`.
 
 To reproduce the standalone test build on Windows, generate the Android project from app.json and use the Gradle wrapper.
 
@@ -65,3 +96,7 @@ To update the bundled station coordinates, run `node scripts/update-radars.mjs` 
 | Location | [Open-Meteo and GeoNames](https://open-meteo.com/en/docs/geocoding-api) for U.S. search. GPS is optional and saved to three decimal places. Manual coordinates are parsed locally. Outside U.S. coverage, station history, radar and forecasts may be unavailable. |
 
 Forecasts and previous runs use [Open-Meteo data under CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app rounds temperatures, converts units, groups by date, and calculates differences. Search terms go to the geocoding provider. Weather and map providers receive coordinates or a map area. Android stores saved locations, preferences and the most recent successful weather and history responses per place via expo-sqlite. Removing a place removes its stored reports. Cached forecasts refresh on demand, after 15 minutes or at an hour boundary. History refreshes on a local day change or after six hours.
+
+## Report a problem
+
+[Open an issue](https://github.com/odnarb/skylark/issues/new) with the screen, platform, local time and expected result. For a radar problem, include the scan time and whether you selected Local or Regional. Use a nearby city or public landmark in place of your home address or exact coordinates.
