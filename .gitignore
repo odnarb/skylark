@@ -26,3 +26,11 @@ builds/
 *.aab
 *.pem
 *.p12
+
+# Private recovery files and signing material
+*.key
+*.der
+*.pfx
+*.enc
+*.zip
+.local/

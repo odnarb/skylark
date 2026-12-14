@@ -8,7 +8,7 @@ An ad-free weather app for Android. Follow a storm on radar, check the next ten 
 
 Skylark uses React Native, TypeScript and Expo SDK 55. It saves places and recent reports locally with SQLite. There’s no account, advertising SDK, background GPS polling or separate Skylark server.
 
-[Try the web preview](#try-the-web-preview) · [Build for Android](#build-for-android) · [Weather sources](#weather-sources-and-limitations) · [Roadmap](TODO.md)
+[Try the web preview](#try-the-web-preview) · [Build for Android](#build-for-android) · [Weather sources](#weather-sources-and-limitations) · [Roadmap](TODO.md) · [Design guide](DESIGN.md)
 
 ## Try the web preview
 
